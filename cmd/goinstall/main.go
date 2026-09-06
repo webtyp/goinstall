@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/tinywasm/goinstall"
+	"webtyp.com/goinstall"
 )
 
 func main() {

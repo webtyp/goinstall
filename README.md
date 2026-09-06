@@ -12,13 +12,13 @@ Installs Go following the official instructions at https://go.dev/doc/install
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tinywasm/goinstall/main/scripts/install.sh | sudo bash -s 1.25.2
+curl -fsSL https://raw.githubusercontent.com/webtyp/goinstall/main/scripts/install.sh | sudo bash -s 1.25.2
 ```
 
 ### Windows (PowerShell as Administrator)
 
 ```powershell
-$env:GO_VERSION="1.25.2"; irm https://raw.githubusercontent.com/tinywasm/goinstall/main/scripts/install.ps1 | iex
+$env:GO_VERSION="1.25.2"; irm https://raw.githubusercontent.com/webtyp/goinstall/main/scripts/install.ps1 | iex
 ```
 
 ### After install
@@ -59,7 +59,7 @@ go version     # expected: go version go1.25.2
 If you prefer to inspect the script before running:
 
 ```bash
-git clone https://github.com/tinywasm/goinstall.git
+git clone https://github.com/webtyp/goinstall.git
 cd goinstall
 # Linux/macOS
 sudo bash scripts/install.sh
@@ -74,7 +74,7 @@ sudo bash scripts/install.sh
 Use `goinstall` from another Go package to ensure Go is installed before running further setup:
 
 ```go
-import "github.com/tinywasm/goinstall"
+import "webtyp.com/goinstall"
 
 // Ensure Go 1.25.2 is installed
 goPath, err := goinstall.EnsureInstalled()
