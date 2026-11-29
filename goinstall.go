@@ -7,7 +7,7 @@ import (
 //go:embed scripts/*
 var scriptsFS embed.FS
 
-const DefaultVersion = "1.25.2"
+const DefaultVersion = "1.27.4"
 
 type Goinstall struct {
 	version      string

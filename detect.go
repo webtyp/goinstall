@@ -12,8 +12,8 @@ func (g *Goinstall) IsInstalled() bool {
 	if err != nil {
 		return false
 	}
-	// g.version is like "1.25.2"
-	// v is like "go version go1.25.2 linux/amd64"
+	// g.version is like "1.27.4"
+	// v is like "go version go1.27.4 linux/amd64"
 	return strings.Contains(v, "go"+g.version)
 }
 

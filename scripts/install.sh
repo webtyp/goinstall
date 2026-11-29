@@ -2,7 +2,7 @@
 set -e
 
 # Version is required as first argument
-GO_VERSION=${1:?"Usage: install.sh <version>  (e.g. install.sh 1.25.2)"}
+GO_VERSION=${1:?"Usage: install.sh <version>  (e.g. install.sh 1.27.4)"}
 
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 ARCH=$(uname -m)

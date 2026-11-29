@@ -1,7 +1,7 @@
 # goinstall
 <img src="docs/img/badges.svg">
 
-Automated Go installer — unattended, cross-platform, version-pinned (`1.25.2` by default).
+Automated Go installer — unattended, cross-platform, version-pinned (`1.27.4` by default).
 
 Installs Go following the official instructions at https://go.dev/doc/install
 
@@ -12,20 +12,20 @@ Installs Go following the official instructions at https://go.dev/doc/install
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/webtyp/goinstall/main/scripts/install.sh | sudo bash -s 1.25.2
+curl -fsSL https://raw.githubusercontent.com/webtyp/goinstall/main/scripts/install.sh | sudo bash -s 1.27.4
 ```
 
 ### Windows (PowerShell as Administrator)
 
 ```powershell
-$env:GO_VERSION="1.25.2"; irm https://raw.githubusercontent.com/webtyp/goinstall/main/scripts/install.ps1 | iex
+$env:GO_VERSION="1.27.4"; irm https://raw.githubusercontent.com/webtyp/goinstall/main/scripts/install.ps1 | iex
 ```
 
 ### After install
 
 ```bash
 hash -r        # Linux/macOS: clear shell cache (once per terminal)
-go version     # expected: go version go1.25.2
+go version     # expected: go version go1.27.4
 ```
 
 > On Windows, open a **new** PowerShell window — the MSI updates PATH in the registry
@@ -38,7 +38,7 @@ go version     # expected: go version go1.25.2
 ### install.sh (Linux + macOS)
 
 1. Detects OS (`linux` / `darwin`) and architecture (`amd64` / `arm64`)
-2. Downloads `go1.25.2.OS-ARCH.tar.gz` from `https://go.dev/dl/`
+2. Downloads `go1.27.4.OS-ARCH.tar.gz` from `https://go.dev/dl/`
 3. Removes any existing `/usr/local/go`
 4. Extracts the archive to `/usr/local`
 5. Creates symlink: `/usr/local/bin/go` -> `/usr/local/go/bin/go`
@@ -47,7 +47,7 @@ go version     # expected: go version go1.25.2
 
 ### install.ps1 (Windows)
 
-1. Downloads `go1.25.2.windows-amd64.msi` from `https://go.dev/dl/`
+1. Downloads `go1.27.4.windows-amd64.msi` from `https://go.dev/dl/`
 2. Runs the MSI installer silently (`/quiet /norestart`)
 3. Verifies with `go version`
 4. Deletes the downloaded MSI
@@ -76,12 +76,12 @@ Use `goinstall` from another Go package to ensure Go is installed before running
 ```go
 import "webtyp.com/goinstall"
 
-// Ensure Go 1.25.2 is installed
+// Ensure Go 1.27.4 is installed
 goPath, err := goinstall.EnsureInstalled()
 
 // With options
 goPath, err := goinstall.EnsureInstalled(
-    goinstall.WithVersion("1.25.2"),
+    goinstall.WithVersion("1.27.4"),
     goinstall.WithLogger(func(msg string) { fmt.Println(msg) }),
 )
 
@@ -99,7 +99,7 @@ goPath, err := goinstall.EnsureInstalled(
 ```go
 goinstall.EnsureInstalled(opts ...Option) (string, error) // install if needed, return go binary path
 goinstall.Install(opts ...Option) error                   // force install
-goinstall.GetVersion(opts ...Option) (string, error)      // e.g. "go version go1.25.2 linux/amd64"
+goinstall.GetVersion(opts ...Option) (string, error)      // e.g. "go version go1.27.4 linux/amd64"
 goinstall.IsInstalled(opts ...Option) bool                // true if required version is present
 goinstall.GetPath(opts ...Option) (string, error)         // path to go binary
 ```
@@ -107,7 +107,7 @@ goinstall.GetPath(opts ...Option) (string, error)         // path to go binary
 ### Available options
 
 ```go
-goinstall.WithVersion("1.25.2")              // pin a specific version
+goinstall.WithVersion("1.27.4")              // pin a specific version
 goinstall.WithLogger(func(msg string) {...}) // receive progress messages
 goinstall.WithAfterInstall(func(goPath string) error {...}) // run after install completes
 ```
